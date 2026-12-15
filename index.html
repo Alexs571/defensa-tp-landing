@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plataforma de Gestión Deportiva · TP Integrador Final</title>
+<meta name="description" content="Recorrido interactivo por el TP Integrador Final: app web para entrenadores y atletas.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+
+<header class="bar">
+  <a class="brand" href="#top" aria-label="Inicio">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>
+    <span>Gestión Deportiva</span>
+  </a>
+  <nav aria-label="Secciones">
+    <ul>
+      <li><a href="#problema">Problema</a></li>
+      <li><a href="#proceso">Proceso</a></li>
+      <li><a href="#arquitectura">Arquitectura</a></li>
+      <li><a href="#datos">Datos</a></li>
+      <li><a href="#seguridad">Seguridad</a></li>
+      <li><a href="#calidad">Calidad</a></li>
+    </ul>
+  </nav>
+  <div class="progress" aria-hidden="true"><span id="progress"></span></div>
+</header>
+
+<main id="main">
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-copy">
+    <h1>Plataforma de Gestión Deportiva</h1>
+    <p class="lede">Una app web que reúne en un solo lugar la relación entre <strong>entrenadores</strong> y <strong>atletas</strong>: rutinas, entrenamientos en vivo, nutrición, progreso, notas y alertas.</p>
+    <p class="meta">TP Integrador Final · TUP · UTN<br>Alexis Da Silva · Joel Darío Muñoz</p>
+    <p class="ledger">
+      <span><b>44</b> historias de usuario cerradas</span>
+      <span><b>~71</b> endpoints</span>
+      <span><b>34</b> tablas</span>
+      <span><b>29</b> decisiones registradas</span>
+    </p>
+  </div>
+
+  <figure class="logbook" aria-label="Así registra un atleta una serie">
+    <figcaption>Registrar una serie: máximo 3 toques</figcaption>
+    <div class="set">
+      <div class="set-head"><span>Sentadilla</span><span class="mono">Serie <b id="setNo">1</b> / 4</span></div>
+      <div class="set-fields">
+        <label>Reps <output id="reps">8</output></label>
+        <label>Kg <output id="kg">60</output></label>
+      </div>
+      <div class="taps" role="group" aria-label="Pasos">
+        <button type="button" class="tap" data-tap="1">Ajustar reps</button>
+        <button type="button" class="tap" data-tap="2">Ajustar kg</button>
+        <button type="button" class="tap" data-tap="3">Guardar serie</button>
+      </div>
+      <p class="tap-count" aria-live="polite">Toques usados: <b id="tapCount">0</b> de 3</p>
+    </div>
+  </figure>
+</section>
+
+<!-- PROBLEMA / OBJETIVOS -->
+<section id="problema" class="block">
+  <div class="head">
+    <h2>Del Excel por atleta a una sola plataforma</h2>
+    <p>Así trabajaba un entrenador antes. Cambiá la vista para ver qué resuelve cada objetivo.</p>
+  </div>
+
+  <div class="switch" role="tablist" aria-label="Vista">
+    <button role="tab" aria-selected="true" aria-controls="ba" data-view="before">Antes</button>
+    <button role="tab" aria-selected="false" aria-controls="ba" data-view="after">Con la plataforma</button>
+  </div>
+
+  <ol class="ba" id="ba" data-state="before">
+    <li><span class="b">Un Excel distinto por cada atleta</span><span class="a">Toda la relación entrenador–atleta centralizada</span></li>
+    <li><span class="b">Rutinas, pesos, comidas, fotos y notas dispersos</span><span class="a">Rutinas planificadas y asignadas desde un mismo lugar</span></li>
+    <li><span class="b">Sin seguimiento en tiempo real</span><span class="a">Entrenamientos registrados en vivo, con un máximo de 3 toques por serie</span></li>
+    <li><span class="b">Sin alertas</span><span class="a">Seguimiento de progreso, alimentación y alertas</span></li>
+    <li><span class="b">El atleta no tiene una vista propia</span><span class="a">Cada rol ve solo lo suyo: seguridad por rol y por pertenencia de los datos</span></li>
+  </ol>
+
+  <div class="scope">
+    <div>
+      <h3>Dos roles</h3>
+      <div class="roles" role="tablist" aria-label="Rol">
+        <button role="tab" aria-selected="true" data-role="coach">COACH</button>
+        <button role="tab" aria-selected="false" data-role="athlete">ATHLETE</button>
+      </div>
+      <p class="role-text" id="roleText" aria-live="polite"></p>
+      <p class="small"><strong>Módulos:</strong> identidad, rutinas, entrenamientos, nutrición, progreso, notas y alertas.</p>
+    </div>
+    <div class="out">
+      <h3>Fuera de alcance</h3>
+      <ul class="xlist">
+        <li>Pagos</li><li>Chat</li><li>App nativa</li><li>Modo offline</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESO -->
+<section id="proceso" class="block">
+  <div class="head">
+    <h2>Cómo trabajamos: de la historia al <span class="mono">main</span></h2>
+    <p>Cada historia de usuario es un <strong>issue de GitHub</strong> y recorre siempre el mismo camino. Tocá una etapa.</p>
+  </div>
+  <ol class="pipeline" id="pipeline">
+    <li><button type="button" data-i="0">Issue US-XX</button></li>
+    <li><button type="button" data-i="1">Rama</button></li>
+    <li><button type="button" data-i="2">Commits</button></li>
+    <li><button type="button" data-i="3">PR + review</button></li>
+    <li><button type="button" data-i="4">CI verde</button></li>
+    <li><button type="button" data-i="5">Squash a main</button></li>
+  </ol>
+  <div class="explain" id="pipeExplain" aria-live="polite"></div>
+  <p class="trace">Trazabilidad: cada <b>US</b> ↔ su <b>rama</b> ↔ su <b>PR</b> ↔ sus <b>tests</b>. Y el contrato de API se escribe <em>antes</em> de implementar, para que front y back avancen en paralelo.</p>
+</section>
+
+<!-- ARQUITECTURA -->
+<section id="arquitectura" class="block">
+  <div class="head">
+    <h2>Arquitectura general</h2>
+    <p>Una <strong>SPA</strong> que habla con una <strong>API REST</strong> por HTTPS, con JSON y un token <span class="mono">Bearer</span>. Elegí una pieza para ver qué hace.</p>
+  </div>
+
+  <div class="arch">
+    <div class="arch-map" role="group" aria-label="Componentes">
+      <button type="button" class="node n-front" data-node="front"><b>Frontend SPA</b><span>React 19 · TS · Vite</span></button>
+      <div class="wire w-main" aria-hidden="true"><span>HTTPS · JSON · Bearer JWT</span></div>
+      <button type="button" class="node n-back" data-node="back"><b>API REST /api</b><span>Spring Boot 4 · Java 17</span></button>
+      <div class="deps">
+        <button type="button" class="node" data-node="db"><b>PostgreSQL 16</b><span>Flyway · 20 migraciones</span></button>
+        <button type="button" class="node" data-node="storage"><b>Supabase Storage</b><span>bucket privado</span></button>
+        <button type="button" class="node" data-node="smtp"><b>SMTP</b><span>Mailpit en dev</span></button>
+      </div>
+    </div>
+    <div class="arch-detail" id="archDetail" aria-live="polite"></div>
+  </div>
+
+  <div class="layers-wrap">
+    <div>
+      <h3>Capas del backend</h3>
+      <p>Un pedido entra por arriba y baja capa por capa. Seguilo:</p>
+      <button type="button" class="btn" id="traceBtn">Seguir un pedido</button>
+      <ul class="small plain">
+        <li>DTOs + mappers; entidades sin <span class="mono">@Data</span>.</li>
+        <li>Errores: <span class="mono">@RestControllerAdvice</span> → <span class="mono">ApiErrorResponse</span>.</li>
+        <li>71 endpoints documentados en el contrato de API y en Swagger.</li>
+      </ul>
+    </div>
+    <ol class="layers" id="layers">
+      <li><b>Controller</b><span>HTTP ↔ DTO</span></li>
+      <li><b>Service</b><span>interfaz: qué se puede hacer</span></li>
+      <li><b>ServiceImpl</b><span><span class="mono">@Transactional</span>: la regla de negocio</span></li>
+      <li><b>Repository</b><span>Spring Data JPA → PostgreSQL</span></li>
+    </ol>
+  </div>
+</section>
+
+<!-- DATOS -->
+<section id="datos" class="block">
+  <div class="head">
+    <h2>Modelo de datos</h2>
+    <p><strong>34 tablas</strong> y <strong>20 migraciones Flyway</strong> (V1 a V21; la V5 quedó sin usar). La estructura la escribe Flyway; Hibernate solo la valida.</p>
+  </div>
+  <div class="erd">
+    <div class="tree" aria-label="Herencia JOINED">
+      <div class="t root">users <em>abstracta</em></div>
+      <div class="t-kids">
+        <div class="t">coaches</div>
+        <div class="t">athletes</div>
+      </div>
+      <p class="small">Herencia <b>JOINED</b>: cada rol tiene su tabla y comparte la de <span class="mono">users</span>.</p>
+    </div>
+    <ul class="tables">
+      <li><b>routines</b> + days, exercises</li>
+      <li><b>training_sessions</b> + performed_sets</li>
+      <li><b>meals</b> + items</li>
+      <li><b>weights</b> · <b>photos</b> · <b>measurements</b></li>
+    </ul>
+    <dl class="rules">
+      <div><dt>Catálogos</dt><dd>enum Java + tabla con FK + <span class="mono">@Converter</span></dd></div>
+      <div><dt>Identificadores</dt><dd>UUID, y soft delete de usuarios</dd></div>
+      <div><dt>Índices únicos parciales</dt><dd>una sesión en curso por atleta, un peso por día</dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- SEGURIDAD -->
+<section id="seguridad" class="block">
+  <div class="head">
+    <h2>Seguridad: quién sos y qué podés tocar</h2>
+    <p>Primero se <strong>autentica</strong> (¿quién sos?). Después se <strong>autoriza en dos niveles</strong> (¿podés hacer esto?, ¿es tuyo?).</p>
+  </div>
+
+  <h3>Autenticación con tokens que rotan</h3>
+  <div class="auth">
+    <ol class="steps" id="authSteps">
+      <li><b>Login</b><span><span class="mono">POST /auth/login</span> devuelve <strong>access (15 min)</strong> + <strong>refresh (2 h)</strong></span></li>
+      <li><b>Request con Bearer</b><span>la API valida firma y rol</span></li>
+      <li><b>401 al expirar</b><span>el front llama a <span class="mono">/auth/refresh</span> sin que el usuario lo note</span></li>
+      <li><b>Rotación</b><span>el refresh viejo se revoca y se emite uno nuevo</span></li>
+      <li><b>Logout o nuevo login</b><span>revoca: <strong>una sola sesión activa</strong> por usuario</span></li>
+    </ol>
+    <div class="auth-ctl">
+      <button type="button" class="btn ghost" id="authPrev">Anterior</button>
+      <button type="button" class="btn" id="authNext">Siguiente paso</button>
+    </div>
+    <p class="small">Los refresh tokens se guardan en PostgreSQL; <span class="mono">JWT_SECRET</span> vive en una variable de entorno.</p>
+  </div>
+
+  <h3>Autorización: probalo vos</h3>
+  <div class="sim">
+    <form class="sim-form" id="sim">
+      <fieldset>
+        <legend>Usuario con JWT válido</legend>
+        <label><input type="radio" name="role" value="COACH" checked> Entrenador (COACH)</label>
+        <label><input type="radio" name="role" value="ATHLETE"> Atleta (ATHLETE)</label>
+      </fieldset>
+      <fieldset>
+        <legend>Endpoint</legend>
+        <label><input type="radio" name="ep" value="COACH" checked> <span class="mono">POST /api/routines</span> (solo COACH)</label>
+        <label><input type="radio" name="ep" value="ATHLETE"> <span class="mono">POST /api/me/sessions</span> (solo ATHLETE)</label>
+      </fieldset>
+      <fieldset>
+        <legend>Datos del atleta</legend>
+        <label><input type="radio" name="own" value="yes" checked> Le pertenecen</label>
+        <label><input type="radio" name="own" value="no"> Son de otro entrenador o de un atleta desvinculado</label>
+      </fieldset>
+    </form>
+    <ol class="gate" id="gate" aria-live="polite">
+      <li id="g1"><b>Nivel 1 · SecurityConfig</b><span>¿el rol está permitido en este endpoint?</span></li>
+      <li id="g2"><b>Nivel 2 · AthleteAccessGuard</b><span>¿el atleta es suyo?</span></li>
+      <li id="g3" class="result"><b id="status">200 OK</b><span id="statusWhy"></span></li>
+    </ol>
+  </div>
+  <p class="small">Los endpoints de ejemplo ilustran la regla. <span class="mono">RoleEndpointMatrixE2ETest</span> prueba la matriz completa rol × endpoint.</p>
+</section>
+
+<!-- DECISIONES -->
+<section class="block">
+  <div class="head">
+    <h2>Decisiones de diseño</h2>
+    <p><strong>29 decisiones</strong> registradas (D-001 a D-029). Estas son las que más pesaron.</p>
+  </div>
+  <table class="dec">
+    <thead><tr><th scope="col">Elegimos</th><th scope="col">en lugar de</th></tr></thead>
+    <tbody>
+      <tr><td>Monolito modular</td><td>Microservicios</td></tr>
+      <tr><td>Migraciones con Flyway</td><td><span class="mono">ddl-auto</span> de Hibernate</td></tr>
+      <tr><td>Subida de fotos vía backend + URL firmada</td><td>Subida directa desde el navegador</td></tr>
+      <tr><td>Cancelar sesión = cambio de estado</td><td>Borrar la sesión</td></tr>
+      <tr><td>Contrato de API primero</td><td>Trabajo en serie</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- CALIDAD -->
+<section id="calidad" class="block">
+  <div class="head">
+    <h2>Calidad y testing</h2>
+    <p>Muchas pruebas chicas y rápidas abajo, menos pruebas grandes arriba. <strong>GitHub Actions</strong> corre tests, e2e y build <strong>en cada PR</strong>.</p>
+  </div>
+  <div class="pyramid">
+    <div class="lvl l1"><b>E2E</b><span>back: 28 clases · front: 31 specs Playwright</span></div>
+    <div class="lvl l2"><b>Integración</b><span>repositorios con Testcontainers (PostgreSQL real)</span></div>
+    <div class="lvl l3"><b>Unitarias</b><span>entidades y enums (JUnit 5, Mockito) · componentes y hooks (Vitest + Testing Library)</span></div>
+  </div>
+
+  <h3>Frontend: cómo viaja un dato</h3>
+  <ol class="flow">
+    <li>Componente</li><li>Hook · TanStack Query</li><li>Acción</li><li>Cliente axios</li><li class="mono">/api</li>
+  </ol>
+  <ul class="small plain cols">
+    <li>Estructura por página: <span class="mono">src/pages/&lt;modulo&gt;</span></li>
+    <li>Rutas protegidas: <span class="mono">RequireAuth</span> / <span class="mono">RequireRole</span></li>
+    <li>Mobile-first, tokens semánticos de color y accesibilidad</li>
+    <li>Formularios con TanStack Form; refresh del token transparente</li>
+  </ul>
+</section>
+
+<!-- FUTURO -->
+<section class="block">
+  <div class="split">
+    <div>
+      <h2>Limitaciones</h2>
+      <ul class="plain">
+        <li>Sin modo offline</li>
+        <li>Sin notificaciones push</li>
+        <li>Un solo entrenador por atleta</li>
+        <li>Alertas generadas por un job programado</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Trabajo futuro</h2>
+      <ul class="plain">
+        <li>PWA offline</li>
+        <li>Notificaciones</li>
+        <li>Métricas de observabilidad</li>
+        <li>Gráficos avanzados</li>
+        <li>Multi-entrenador</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- CIERRE -->
+<section class="close">
+  <h2>Conclusiones</h2>
+  <ul>
+    <li><strong>44 historias</strong> cerradas, <strong>~71 endpoints</strong> y <strong>34 tablas</strong>.</li>
+    <li>Seguridad <strong>por rol y por pertenencia</strong>, probada end-to-end.</li>
+    <li>Un <strong>proceso profesional</strong>: issues, PRs, CI y decisiones documentadas.</li>
+  </ul>
+  <a class="cta" href="https://tpif-frontend.vercel.app/" target="_blank" rel="noopener">
+    Abrir la aplicación
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+  </a>
+</section>
+
+</main>
+<footer class="foot">TP Integrador Final · Gestión Deportiva · Alexis Da Silva y Joel Darío Muñoz</footer>
+<script src="app.js"></script>
+</body>
+</html>
